@@ -1,30 +1,30 @@
 // كل نصوص الموقع والأسعار هنا. All copy, prices and settings live here.
 
-// رقم واتساب بالصيغة الدولية بدون + مثل 9647701234567
-// فارغ = يفتح واتساب ويخلي الزائر يختار المستلم (وضع العرض)
+// رقم واتساب بالصيغة الدولية من دون + مثل 9647701234567
+// فارغ = يفتح واتساب ويترك للزائر اختيار المستلم (وضع العرض)
 export const WHATSAPP = '';
 export const SHOWN_PHONE = '0770 000 0000';
 
 export const PLAN = { minDown: 10, maxDown: 60, down: 25, minYears: 1, maxYears: 10, years: 5 };
 
 export const UNITS = [
-  { id: 'a2', price: 180, area: 120, beds: 2, baths: 1, ar: 'شقة غرفتين', en: 'Two-bedroom apartment',
-    noteAr: 'لعائلة صغيرة، ومطبخ منفصل عن المعيشة.', noteEn: 'For a small family, with the kitchen closed off from the living room.',
+  { id: 'a2', price: 180, area: 120, beds: 2, baths: 1, ar: 'شقة بغرفتي نوم', en: 'Two-bedroom apartment',
+    noteAr: 'تناسب عائلة صغيرة، ومطبخها منفصل عن غرفة المعيشة.', noteEn: 'For a small family, with the kitchen closed off from the living room.',
     floors: [{ w: 12, h: 10, rooms: [
       ['living', 0, 0, 7, 5.2], ['kitchen', 7, 0, 5, 3.2], ['wc', 7, 3.2, 3, 2], ['store', 10, 3.2, 2, 2],
       ['hall', 0, 5.2, 12, 1.4], ['master', 0, 6.6, 4.8, 3.4], ['bath', 4.8, 6.6, 2.4, 3.4], ['bed', 7.2, 6.6, 4.8, 3.4]] }] },
-  { id: 'a3', price: 248, area: 160, beds: 3, baths: 2, ar: 'شقة ثلاث غرف', en: 'Three-bedroom apartment',
-    noteAr: 'غرفة طعام بين المعيشة والمطبخ، وشباك مقوّس بارتفاع الطابق.', noteEn: 'A dining room between living and kitchen, and a floor-height arched window.',
+  { id: 'a3', price: 248, area: 160, beds: 3, baths: 2, ar: 'شقة بثلاث غرف نوم', en: 'Three-bedroom apartment',
+    noteAr: 'غرفة طعام بين المعيشة والمطبخ، ونافذة مقوّسة بارتفاع الطابق.', noteEn: 'A dining room between living and kitchen, and a floor-height arched window.',
     floors: [{ w: 16, h: 10, rooms: [
       ['living', 0, 0, 7, 5], ['dining', 7, 0, 4, 5], ['kitchen', 11, 0, 5, 5], ['hall', 0, 5, 13, 1.5], ['wc', 13, 5, 3, 1.5],
       ['master', 0, 6.5, 5, 3.5], ['bath', 5, 6.5, 2.5, 3.5], ['bed', 7.5, 6.5, 4.25, 3.5], ['bed', 11.75, 6.5, 4.25, 3.5]] }] },
-  { id: 'a4', price: 336, area: 210, beds: 4, baths: 3, ar: 'شقة أربع غرف', en: 'Four-bedroom apartment',
-    noteAr: 'غرفة استقبال مستقلة للضيوف قريبة من الباب.', noteEn: 'A separate guest reception close to the front door.',
+  { id: 'a4', price: 336, area: 210, beds: 4, baths: 3, ar: 'شقة بأربع غرف نوم', en: 'Four-bedroom apartment',
+    noteAr: 'غرفة استقبال مستقلة للضيوف قرب المدخل.', noteEn: 'A separate guest reception close to the front door.',
     floors: [{ w: 17.5, h: 12, rooms: [
       ['guest', 0, 0, 5, 5], ['living', 5, 0, 7.5, 5], ['kitchen', 12.5, 0, 5, 5], ['hall', 0, 5, 11.5, 2], ['wc', 11.5, 5, 3, 2], ['store', 14.5, 5, 3, 2],
       ['master', 0, 7, 5, 5], ['bath', 5, 7, 2.5, 5], ['bed', 7.5, 7, 3.4, 5], ['bed', 10.9, 7, 3.4, 5], ['bed', 14.3, 7, 3.2, 5]] }] },
-  { id: 'v', price: 690, area: 300, beds: 4, baths: 4, ar: 'فيلا طابقين', en: 'Two-storey villa',
-    noteAr: 'حديقة وكراج خاص، وتراس بالطابق الأول.', noteEn: 'Private garden and garage, with a terrace upstairs.',
+  { id: 'v', price: 690, area: 300, beds: 4, baths: 4, ar: 'فيلا من طابقين', en: 'Two-storey villa',
+    noteAr: 'حديقة ومرأب خاصان، وشرفة واسعة في الطابق الأول.', noteEn: 'Private garden and garage, with a terrace upstairs.',
     floors: [
       { w: 15, h: 10, rooms: [['guest', 0, 0, 5, 4.6], ['living', 5, 0, 6, 4.6], ['kitchen', 11, 0, 4, 4.6], ['hall', 0, 4.6, 8, 1.8], ['stairs', 8, 4.6, 4, 1.8], ['wc', 12, 4.6, 3, 1.8],
         ['dining', 0, 6.4, 5, 3.6], ['family', 5, 6.4, 6, 3.6], ['garage', 11, 6.4, 4, 3.6]] },
@@ -33,44 +33,44 @@ export const UNITS = [
 ];
 
 export const ROOMS = {
-  living: ['المعيشة', 'Living'], kitchen: ['المطبخ', 'Kitchen'], wc: ['حمام ضيوف', 'WC'], store: ['مخزن', 'Store'], hall: ['ممر', 'Hall'],
-  master: ['نوم رئيسية', 'Master'], bath: ['حمام', 'Bath'], bed: ['نوم', 'Bedroom'], dining: ['الطعام', 'Dining'], guest: ['الاستقبال', 'Guests'],
-  stairs: ['الدرج', 'Stairs'], family: ['العائلة', 'Family'], garage: ['كراج', 'Garage'], terrace: ['تراس', 'Terrace'],
+  living: ['المعيشة', 'Living'], kitchen: ['المطبخ', 'Kitchen'], wc: ['دورة مياه', 'WC'], store: ['مخزن', 'Store'], hall: ['ممر', 'Hall'],
+  master: ['النوم الرئيسي', 'Master'], bath: ['حمام', 'Bath'], bed: ['غرفة نوم', 'Bedroom'], dining: ['الطعام', 'Dining'], guest: ['الاستقبال', 'Guests'],
+  stairs: ['الدرج', 'Stairs'], family: ['العائلة', 'Family'], garage: ['مرأب', 'Garage'], terrace: ['شرفة', 'Terrace'],
 };
 
 export const EXTERIOR = [
   ['hero', 'الواجهة الرئيسية والبركة الطويلة', 'The main front and the long pool'],
   ['aerial', 'المجمع على منعطف دجلة', 'The complex on the bend of the Tigris'],
-  ['villas', 'شارع الفلل', 'The villa street'],
-  ['arches', 'رازونات الواجهة بحافات قاشاني', 'Facade niches edged in turquoise tile'],
-  ['river', 'الكورنيش وقت الغروب', 'The riverside walk at sunset'],
+  ['villas', 'شارع الفيلات', 'The villa street'],
+  ['arches', 'رازونات الواجهة بحواف من البلاط القاشاني', 'Facade niches edged in turquoise tile'],
+  ['river', 'الممشى النهري عند الغروب', 'The riverside walk at sunset'],
 ];
 
 export const INTERIOR = [
-  ['living', 'المعيشة', 'Living room', 'شباك مقوّس كامل يطل على النهر.', 'A full arched window over the river.'],
-  ['kitchen', 'المطبخ والطعام', 'Kitchen and dining', 'طاولة لثمانية، ومشبّك خشب يكسر الشمس.', 'A table for eight, and a timber screen that breaks the sun.'],
-  ['bedroom', 'النوم الرئيسية', 'Master bedroom', 'حائط شناشيل خلف السرير وباب للبلكونة.', 'A shanasheel wall behind the bed and a door to the balcony.'],
-  ['lobby', 'مدخل البرج', 'Tower lobby', 'استقبال وأمن طوال اليوم.', 'Reception and security around the clock.'],
+  ['living', 'غرفة المعيشة', 'Living room', 'نافذة مقوّسة كاملة تطلّ على النهر.', 'A full arched window over the river.'],
+  ['kitchen', 'المطبخ والطعام', 'Kitchen and dining', 'مائدة لثمانية أشخاص، ومشبّك خشبي يخفّف أشعة الشمس.', 'A table for eight, and a timber screen that breaks the sun.'],
+  ['bedroom', 'غرفة النوم الرئيسية', 'Master bedroom', 'جدار من الشناشيل خلف السرير، وباب يفتح على الشرفة.', 'A shanasheel wall behind the bed and a door to the balcony.'],
+  ['lobby', 'مدخل البرج', 'Tower lobby', 'استقبال وحراسة على مدار الساعة.', 'Reception and security around the clock.'],
 ];
 
 // x,y نسبة مئوية من صورة المخطط. Percent position on plan.webp
 export const PLACES = [
-  { id: 'towers', x: 50, y: 21, img: 'hero', ar: 'البرجان', en: 'The two towers', dAr: '30 طابقاً لكل برج، 360 شقة من غرفتين إلى أربع، وجسر يربط بينهما.', dEn: '30 floors each, 360 apartments from two to four bedrooms, joined by a bridge.', unit: 'a3' },
-  { id: 'villas', x: 16.5, y: 53, img: 'villas', ar: 'الفلل', en: 'The villas', dAr: '64 فيلا بحديقة وكراج، على شوارع داخلية هادئة.', dEn: '64 villas, each with a garden and garage, on quiet inner streets.', unit: 'v' },
-  { id: 'pool', x: 76.5, y: 67, img: 'pool', ar: 'النادي والمسبح', en: 'Club and pool', dAr: 'مسبح للعائلات ومسبح للأطفال وقاعة رياضة للسكان.', dEn: 'A family pool, a children’s pool and a gym for residents.' },
-  { id: 'school', x: 22, y: 20, img: 'school', ar: 'المدرسة', en: 'The school', dAr: 'روضة وابتدائية بساحة مظللة وملعب، يوصلها الطفل مشياً.', dEn: 'Kindergarten and primary with a shaded yard and pitch, within a child’s walk.' },
-  { id: 'mosque', x: 20, y: 84, img: 'mosque', ar: 'الجامع', en: 'The mosque', dAr: 'قبة قاشاني وحديقة، على بعد دقائق من كل بيت.', dEn: 'A turquoise dome and a garden, minutes from every home.' },
-  { id: 'park', x: 70, y: 20, img: 'park', ar: 'المتنزه', en: 'The park', dAr: 'نخيل ومسارات مشي وساحة ألعاب بين البيوت.', dEn: 'Palms, walking paths and a playground between the homes.' },
-  { id: 'river', x: 85, y: 43, img: 'river', ar: 'الكورنيش', en: 'Riverside walk', dAr: 'ممشى على دجلة مفتوح للسكان ليلاً ونهاراً.', dEn: 'A walk along the Tigris, open to residents day and night.' },
+  { id: 'towers', x: 50, y: 21, img: 'hero', ar: 'البرجان', en: 'The two towers', dAr: '30 طابقاً في كل برج، و360 شقة من غرفتي نوم إلى أربع، وجسر يصل بينهما.', dEn: '30 floors each, 360 apartments from two to four bedrooms, joined by a bridge.', unit: 'a3' },
+  { id: 'villas', x: 16.5, y: 53, img: 'villas', ar: 'الفيلات', en: 'The villas', dAr: '64 فيلا لكل منها حديقة ومرأب، على شوارع داخلية هادئة.', dEn: '64 villas, each with a garden and garage, on quiet inner streets.', unit: 'v' },
+  { id: 'pool', x: 76.5, y: 67, img: 'pool', ar: 'النادي والمسبح', en: 'Club and pool', dAr: 'مسبح للعائلات وآخر للأطفال، وقاعة رياضية للسكان.', dEn: 'A family pool, a children’s pool and a gym for residents.' },
+  { id: 'school', x: 22, y: 20, img: 'school', ar: 'المدرسة', en: 'The school', dAr: 'روضة ومدرسة ابتدائية بساحة مظللة وملعب، يصل إليها الطفل سيراً على الأقدام.', dEn: 'Kindergarten and primary with a shaded yard and pitch, within a child’s walk.' },
+  { id: 'mosque', x: 20, y: 84, img: 'mosque', ar: 'الجامع', en: 'The mosque', dAr: 'قبة من القاشاني وحديقة، على بُعد دقائق من كل بيت.', dEn: 'A turquoise dome and a garden, minutes from every home.' },
+  { id: 'park', x: 70, y: 20, img: 'park', ar: 'المتنزه', en: 'The park', dAr: 'نخيل ومسارات للمشي وساحة ألعاب بين البيوت.', dEn: 'Palms, walking paths and a playground between the homes.' },
+  { id: 'river', x: 85, y: 43, img: 'river', ar: 'الممشى النهري', en: 'Riverside walk', dAr: 'ممشى على ضفة دجلة، مفتوح للسكان ليلاً ونهاراً.', dEn: 'A walk along the Tigris, open to residents day and night.' },
 ];
 
 export const SERVICES = [
-  ['كهرباء مستمرة بمولدات مركزية', 'Constant power from central generators'],
-  ['بوابة واحدة وحراسة 24 ساعة', 'One gate, guarded 24 hours'],
-  ['محطة تصفية ماء', 'On-site water treatment'],
-  ['موقفان لكل وحدة', 'Two parking spaces per home'],
+  ['كهرباء مستمرة من مولدات مركزية', 'Constant power from central generators'],
+  ['بوابة واحدة وحراسة على مدار الساعة', 'One gate, guarded 24 hours'],
+  ['محطة لتنقية المياه', 'On-site water treatment'],
+  ['موقفان للسيارات لكل وحدة', 'Two parking spaces per home'],
   ['أسواق وصيدلية', 'Shops and a pharmacy'],
-  ['إنترنت ألياف ضوئية', 'Fibre internet'],
+  ['إنترنت بالألياف الضوئية', 'Fibre internet'],
 ];
 
 export const T = {
@@ -80,18 +80,18 @@ export const T = {
     nAbout: 'المشروع', nExt: 'من الخارج', nMap: 'الخريطة', nUnits: 'الوحدات', nInt: 'من الداخل', nBook: 'احجز زيارة', lang: 'English',
     start: 'شاهد رازونة تُبنى', mute: 'كتم الصوت', unmute: 'تشغيل الصوت', skip: 'تخطي الفيلم', replay: 'أعد الفيلم',
     heroP: 'برجان و64 فيلا على ضفة دجلة في بغداد، بواجهات من أقواس الحجر وخشب الشناشيل.', heroC: 'اختر بيتك',
-    aH: 'بيتٌ يبدأ من قوس في الحائط',
-    aP1: 'الرازونة فتحة مقوّسة في حائط البيت البغدادي القديم، يوضع فيها الفانوس والكتب وصور العائلة.',
-    aP2: 'أخذنا الشكل نفسه وكبّرناه: كل بلكونة في البرجين رازونة بارتفاع طابقين، تظلل الزجاج صيفاً وتترك مكاناً للزرع.',
-    s1: 'شقة', s2: 'فيلا', s3: 'طابقاً لكل برج', s4: 'من الأرض حدائق',
+    aH: 'بيتٌ يبدأ من قوس في الجدار',
+    aP1: 'الرازونة تجويف مقوّس في جدار البيت البغدادي القديم، يوضع فيه الفانوس والكتب وصور العائلة.',
+    aP2: 'أخذنا الشكل نفسه وكبّرناه: كل شرفة في البرجين رازونة بارتفاع طابقين، تظلّل الزجاج صيفاً وتترك متّسعاً للنباتات.',
+    s1: 'شقة', s2: 'فيلا', s3: 'طابقاً في كل برج', s4: 'من المساحة حدائق',
     eH: 'المجمع من الخارج', prev: 'السابق', next: 'التالي', pause: 'أوقف تبديل الصور', resume: 'شغّل تبديل الصور',
     mH: 'اضغط على المكان الذي تريد معرفته', seeUnit: 'اعرض الوحدة',
     uH: 'اختر الوحدة', area: 'المساحة', beds: 'غرف النوم', baths: 'الحمامات', price: 'السعر', m2: 'م²', mil: 'مليون دينار', ground: 'الأرضي', first: 'الأول', calcThis: 'احسب قسط هذه الوحدة', planAlt: 'مخطط', sizeH: 'مساحات الغرف', room: 'الغرفة', dims: 'الأبعاد', mt: 'م', total: 'المجموع',
-    cH: 'كم يطلع القسط؟', cUnit: 'الوحدة', cDown: 'المقدمة', cYears: 'مدة التقسيط', year: ['سنة', 'سنتان', 'سنوات', 'سنة'], monthly: 'القسط الشهري', iqd: 'دينار', downAmt: 'المقدمة', rest: 'الباقي', months: 'عدد الأقساط', cNote: 'حساب بدون فوائد، والأسعار تجريبية.', cBook: 'احجز زيارة لهذه الوحدة',
+    cH: 'كم يبلغ القسط الشهري؟', cUnit: 'الوحدة', cDown: 'الدفعة الأولى', cYears: 'مدة التقسيط', year: ['سنة', 'سنتان', 'سنوات', 'سنة'], monthly: 'القسط الشهري', iqd: 'دينار', downAmt: 'الدفعة الأولى', rest: 'المبلغ المتبقي', months: 'عدد الأقساط', cNote: 'الحساب من دون فوائد، والأسعار تجريبية.', cBook: 'احجز زيارة لهذه الوحدة',
     iH: 'المجمع من الداخل', svH: 'خدمات المجمع',
-    bH: 'تعال شوف المكان', bP: 'اكتب اسمك والوقت المناسب، ونفتح لك واتساب برسالة جاهزة.', fName: 'الاسم', fPhone: 'رقم الهاتف', fUnit: 'الوحدة', fDate: 'يوم الزيارة', fNote: 'ملاحظة (اختياري)', send: 'افتح واتساب',
-    eName: 'اكتب اسمك.', ePhone: 'اكتب رقماً عراقياً مثل 07701234567.', eDate: 'اختر يوماً من اليوم فصاعداً.', sent: 'فتحنا واتساب برسالتك. اضغط إرسال هناك.',
-    waHi: 'مرحباً، أريد حجز زيارة لمجمع رازونة',
+    bH: 'تفضّل بزيارة المكان', bP: 'اكتب اسمك واليوم المناسب لك، وسنفتح لك واتساب برسالة جاهزة.', fName: 'الاسم', fPhone: 'رقم الهاتف', fUnit: 'الوحدة', fDate: 'يوم الزيارة', fNote: 'ملاحظة (اختياري)', send: 'افتح واتساب',
+    eName: 'اكتب اسمك.', ePhone: 'اكتب رقماً عراقياً مثل 07701234567.', eDate: 'اختر تاريخ اليوم أو يوماً بعده.', sent: 'فُتح واتساب وفيه رسالتك. اضغط زر الإرسال هناك.',
+    waHi: 'مرحباً، أودّ حجز زيارة إلى مجمع رازونة',
     foot: 'مجمع سكني على ضفة دجلة، بغداد.', demo: 'رازونة مشروع خيالي للعرض. الصور والفيلم مولّدة بالذكاء الاصطناعي، والأسعار والأرقام للتوضيح فقط.', follow: 'تابعنا',
   },
   en: {
