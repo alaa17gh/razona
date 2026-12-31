@@ -25,7 +25,7 @@
 <section id="film" data-s="idle">
   <div class="screen">
     <img class="ground" src="assets/s1.webp" alt="">
-    <video id="v" playsinline preload="metadata" src="assets/film.mp4"></video>
+    <video id="v" muted playsinline preload="auto"><source src="assets/film-m.mp4" media="(max-width:760px)"><source src="assets/film.mp4"></video>
     <img class="final" src="assets/hero.webp" alt="">
     <button id="start" class="btn big" type="button"><span data-t="start"></span></button>
     <div class="ctl"><button id="mute" type="button"></button><button id="skip" type="button" data-t="skip"></button></div>
@@ -40,7 +40,7 @@
 </section>
 
 <section id="outside">
-  <div class="wrap head"><h2 data-t="eH"></h2><div class="arrows"><button id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
+  <div class="wrap head"><h2 data-t="eH"></h2><div class="arrows"><button class="pause" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M8 5l11 7-11 7z"/></svg></button><button id="prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button id="next" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div></div>
   <div id="slides" tabindex="0"></div>
 </section>
 
@@ -65,7 +65,7 @@
 </div></section>
 
 <section id="inside" class="wrap">
-  <h2 data-t="iH"></h2>
+  <div class="head"><h2 data-t="iH"></h2><div class="arrows dark"><button class="pause" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M8 5l11 7-11 7z"/></svg></button></div></div>
   <div id="arches"></div>
   <div class="serv"><h3 data-t="svH"></h3><ul id="services"></ul></div>
 </section>

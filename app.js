@@ -11,8 +11,6 @@ const U = id => UNITS.find(u => u.id === id);
 
 /* ---------- film ---------- */
 const film = $('#film'), v = $('#v'), head = $('#top');
-const small = matchMedia('(max-width:760px)');
-if (small.matches) v.src = 'assets/film-m.mp4';
 const solid = () => head.classList.toggle('solid', scrollY > film.offsetHeight - 90 || $('#nav').classList.contains('open'));
 function state(s) {
   film.dataset.s = s;
@@ -21,9 +19,9 @@ function state(s) {
   solid();
 }
 function play() {
-  $('#start span').textContent = t('loading');
   v.currentTime = 0;
-  v.play().then(() => state('play')).catch(() => state('done'));
+  // the browser may refuse to autoplay: then the start button appears
+  v.play().then(() => state('play')).catch(() => state('wait'));
 }
 $('#start').onclick = play;
 $('#replay').onclick = () => { scrollTo({ top: 0 }); play(); };
@@ -32,30 +30,62 @@ $('#mute').onclick = () => { v.muted = !v.muted; $('#mute').textContent = t(v.mu
 v.onended = () => state('done');
 v.onerror = () => { if (film.dataset.s !== 'idle') state('done'); };
 addEventListener('scroll', () => { if (film.dataset.s === 'play' && scrollY > innerHeight * 0.6) state('done'); solid(); }, { passive: true });
-if (matchMedia('(prefers-reduced-motion:reduce)').matches) state('done');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+v.muted = true;
+if (still) state('done');
 
 /* ---------- nav ---------- */
 $('#burger').onclick = () => { const o = $('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); solid(); };
 $$('#nav a').forEach(a => a.addEventListener('click', () => { $('#nav').classList.remove('open'); $('#burger').setAttribute('aria-expanded', false); solid(); }));
 $('#lang').onclick = () => { lang = ar() ? 'en' : 'ar'; store.set('razona-lang', lang); render(); };
 
-/* ---------- slider ---------- */
-const slides = $('#slides');
-let cur = 0;
+/* ---------- slider: loops without rewinding, a copy of the last and first slide sits at each end ---------- */
+const slides = $('#slides'), N = EXTERIOR.length;
+let cur = 1, settle;
 const watch = new IntersectionObserver(es => es.forEach(e => {
   e.target.classList.toggle('on', e.isIntersecting);
   if (e.isIntersecting) cur = +e.target.dataset.i;
 }), { root: slides, threshold: 0.6 });
+const centre = (i, behavior) => { const a = slides.getBoundingClientRect(), b = slides.children[i].getBoundingClientRect(); slides.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior }); };
 function drawSlides() {
   watch.disconnect();
-  slides.innerHTML = EXTERIOR.map(([f, a, e], i) => `<figure data-i="${i}"><img src="assets/${f}.webp" alt="${pick(a, e)}" loading="lazy" width="1344" height="756"><figcaption>${pick(a, e)}</figcaption></figure>`).join('');
+  const all = [EXTERIOR[N - 1], ...EXTERIOR, EXTERIOR[0]];
+  slides.innerHTML = all.map(([f, a, e], i) => `<figure data-i="${i}"${i === 0 || i > N ? ' aria-hidden="true"' : ''}><img src="assets/${f}.webp" alt="${pick(a, e)}" width="1344" height="756"><figcaption>${pick(a, e)}</figcaption></figure>`).join('');
   slides.setAttribute('aria-label', t('eH'));
   [...slides.children].forEach(f => watch.observe(f));
-  slides.scrollLeft = 0; cur = 0;
+  cur = 1; centre(1, 'instant');
 }
-const go = d => { const f = slides.children[(cur + d + EXTERIOR.length) % EXTERIOR.length], a = slides.getBoundingClientRect(), b = f.getBoundingClientRect(); slides.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: 'smooth' }); };
-$('#next').onclick = () => go(1);
-$('#prev').onclick = () => go(-1);
+function wrap() {
+  const to = cur === 0 ? N : cur === N + 1 ? 1 : 0;
+  if (!to) return;
+  slides.classList.add('jump');
+  centre(to, 'instant'); cur = to;
+  [...slides.children].forEach((f, i) => f.classList.toggle('on', i === to));
+  requestAnimationFrame(() => requestAnimationFrame(() => slides.classList.remove('jump')));
+}
+slides.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(wrap, 140); }, { passive: true });
+addEventListener('resize', () => centre(cur, 'instant'));
+const go = d => { wrap(); centre(cur + d, still ? 'instant' : 'smooth'); };
+$('#next').onclick = () => { go(1); outLoop.restart(); };
+$('#prev').onclick = () => { go(-1); outLoop.restart(); };
+
+/* ---------- automatic loop for a picture section: runs on screen, waits while the visitor is using it ---------- */
+let playing = !still;
+function loop(section, step, ms) {
+  let id, seen = false, busy = false;
+  const start = () => { clearInterval(id); if (playing && seen && !busy) id = setInterval(step, ms); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; start(); }, { threshold: 0.25 }).observe(section);
+  section.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { busy = true; start(); } });
+  section.addEventListener('pointerleave', () => { busy = false; start(); });
+  section.addEventListener('pointerdown', start);
+  section.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { busy = true; start(); } });
+  section.addEventListener('focusout', () => { busy = false; start(); });
+  return { restart: start };
+}
+const outLoop = loop(slides, () => go(1), 4000);
+const inLoop = loop($('#arches'), () => openRoom((room + 1) % INTERIOR.length), 4500);
+$$('.pause').forEach(b => b.onclick = () => { playing = !playing; drawPause(); outLoop.restart(); inLoop.restart(); });
+const drawPause = () => $$('.pause').forEach(b => { b.setAttribute('aria-label', t(playing ? 'pause' : 'resume')); b.classList.toggle('off', !playing); });
 
 /* ---------- map ---------- */
 function drawMap() {
@@ -78,7 +108,7 @@ function planSvg(f) {
   const S = 60, P = 14, W = f.w * S, H = f.h * S, R = f.rooms, out = [];
   const eq = (a, b) => Math.abs(a - b) < 0.01;
   const fill = { bath: '#d6ecea', wc: '#d6ecea', kitchen: '#eef1ee', hall: '#fff', stairs: '#fff', terrace: '#e3ead9', garage: '#e6e8ea' };
-  for (const [k, x, y, w, h] of R) out.push(`<rect x="${x * S}" y="${y * S}" width="${w * S}" height="${h * S}" fill="${fill[k] || '#f6f8f6'}" stroke="#14233f" stroke-width="7"/>`);
+  R.forEach(([k, x, y, w, h], i) => out.push(`<rect data-r="${i}" x="${x * S}" y="${y * S}" width="${w * S}" height="${h * S}" fill="${fill[k] || '#f6f8f6'}" stroke="#14233f" stroke-width="7"/>`));
   out.push(`<rect width="${W}" height="${H}" fill="none" stroke="#14233f" stroke-width="13"/>`);
   const cut = (x1, y1, x2, y2) => out.push(`<path d="M${x1 * S} ${y1 * S}L${x2 * S} ${y2 * S}" stroke="#fff" stroke-width="9"/>`);
   const hub = R.find(r => r[0] === 'hall');
@@ -105,13 +135,28 @@ function planSvg(f) {
     const l = Math.min(w * 0.5, 3) * S, c = (x + w / 2) * S;
     out.push(`<path d="M${c - l / 2} ${yy}h${l}" stroke="#2aa39e" stroke-width="13"/>`);
   }
-  R.forEach(([k, x, y, w, h]) => {
+  const label = names(f);
+  R.forEach(([k, x, y, w, h], n) => {
     if (k === 'stairs') for (let i = 1; i < 9; i++) out.push(`<path d="M${(x + i * w / 9) * S} ${(y + .25) * S}v${(h - .5) * S}" stroke="#14233f" stroke-width="1.5" opacity=".45"/>`);
-    const tight = h < 2.1 || w < 2.6, cx = (x + w / 2) * S, cy = (y + h / 2) * S, name = ROOMS[k][ar() ? 0 : 1];
+    const tight = h < 2.1 || w < 2.6, cx = (x + w / 2) * S, cy = (y + h / 2) * S, name = label[n];
     if (k !== 'stairs') out.push(`<text x="${cx}" y="${cy + (tight ? 7 : -2)}" class="${tight ? 't' : ''}" font-size="${tight ? 19 : 25}">${name}</text>`);
-    if (!tight) out.push(`<text class="dim" direction="ltr" x="${cx}" y="${cy + 26}" font-size="19">${w} × ${h}</text>`);
+    if (!tight) out.push(`<text class="dim" x="${cx}" y="${cy + 26}" font-size="19">${m(w * h)} ${t('m2')}</text>`);
   });
   return `<svg viewBox="${-P} ${-P} ${W + 2 * P} ${H + 2 * P}" role="img" aria-label="${t('planAlt')}: ${pick(U(unit).ar, U(unit).en)}">${out.join('')}</svg>`;
+}
+
+/* ---------- room sizes ---------- */
+const m = n => +n.toFixed(1);
+// second and third bedrooms get a number so the plan and the table match
+function names(f) {
+  const total = {}, seen = {};
+  f.rooms.forEach(([k]) => { total[k] = (total[k] || 0) + 1; });
+  return f.rooms.map(([k]) => { seen[k] = (seen[k] || 0) + 1; return ROOMS[k][ar() ? 0 : 1] + (total[k] > 1 ? ` ${seen[k]}` : ''); });
+}
+function sizes(f) {
+  const n = names(f);
+  const rows = f.rooms.map(([k, , , w, h], i) => ({ i, name: n[i], dim: `${w} × ${h}`, a: w * h })).sort((a, b) => b.a - a.a);
+  return `<table class="sizes"><caption>${t('sizeH')}</caption><thead><tr><th scope="col">${t('room')}</th><th scope="col">${t('dims')}</th><th scope="col">${t('area')}</th></tr></thead><tbody>${rows.map(x => `<tr data-r="${x.i}"><th scope="row">${x.name}</th><td><bdi dir="ltr">${x.dim}</bdi> ${t('mt')}</td><td>${m(x.a)} ${t('m2')}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="2">${t('total')}</th><td>${m(rows.reduce((s, x) => s + x.a, 0))} ${t('m2')}</td></tr></tfoot></table>`;
 }
 
 /* ---------- units ---------- */
@@ -131,7 +176,9 @@ function drawUnits() {
   box.innerHTML = `<div class="plan2">${u.floors.length > 1 ? `<div class="fl">${[t('ground'), t('first')].map((n, i) => `<button type="button" aria-pressed="${i === floor}" data-f="${i}">${n}</button>`).join('')}</div>` : ''}${planSvg(u.floors[floor])}</div>
   <div><h3>${pick(u.ar, u.en)}</h3><p>${pick(u.noteAr, u.noteEn)}</p><dl>
   <div><dt>${t('area')}</dt><dd>${u.area} ${t('m2')}</dd></div><div><dt>${t('beds')}</dt><dd>${u.beds}</dd></div><div><dt>${t('baths')}</dt><dd>${u.baths}</dd></div>
-  <div class="cost"><dt>${t('price')}</dt><dd>${u.price} ${t('mil')}</dd></div></dl><a class="btn" href="#calc">${t('calcThis')}</a></div>`;
+  <div class="cost"><dt>${t('price')}</dt><dd>${u.price} ${t('mil')}</dd></div></dl><a class="btn" href="#calc">${t('calcThis')}</a></div>${sizes(u.floors[floor])}`;
+  const lit = (i, on) => $$(`#unit [data-r="${i}"]`).forEach(e => e.classList.toggle('lit', on));
+  $$('#unit [data-r]').forEach(e => { e.onpointerenter = () => lit(e.dataset.r, true); e.onpointerleave = () => lit(e.dataset.r, false); });
   $$('.fl button').forEach(b => b.onclick = () => { floor = +b.dataset.f; drawUnits(); $(`.fl [data-f="${floor}"]`).focus({ preventScroll: true }); });
 }
 
@@ -151,9 +198,10 @@ cd.oninput = cy.oninput = calc;
 $('#cu').onchange = e => setUnit(e.target.value);
 
 /* ---------- inside ---------- */
+function openRoom(i) { room = i; $$('#arches button').forEach((x, k) => x.setAttribute('aria-expanded', k === i)); }
 function drawInside() {
   $('#arches').innerHTML = INTERIOR.map(([f, a, e, da, de], i) => `<button type="button" aria-expanded="${i === room}" data-i="${i}"><div class="niche"><img src="assets/${f}.webp" alt="" loading="lazy"></div><div class="cap"><b>${pick(a, e)}</b><span>${pick(da, de)}</span></div></button>`).join('');
-  $$('#arches button').forEach(b => b.onclick = () => { room = +b.dataset.i; $$('#arches button').forEach((x, i) => x.setAttribute('aria-expanded', i === room)); });
+  $$('#arches button').forEach(b => b.onclick = () => openRoom(+b.dataset.i));
   $('#services').innerHTML = SERVICES.map(([a, e]) => `<li>${pick(a, e)}</li>`).join('');
 }
 
@@ -188,8 +236,9 @@ function render() {
   $('#cu').innerHTML = $('#fu').innerHTML = opts;
   $('#cu').value = $('#fu').value = unit;
   $('#ok').textContent = ''; ['#en', '#ep', '#ed'].forEach(x => $(x).textContent = '');
-  drawSlides(); drawMap(); drawUnits(); drawInside(); calc();
+  drawSlides(); drawMap(); drawUnits(); drawInside(); calc(); drawPause();
 }
 $('#num').textContent = SHOWN_PHONE;
 $('#year').textContent = new Date().getFullYear();
 render(); solid();
+if (!still) play();
